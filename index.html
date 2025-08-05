@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>TRIP CAMP</title>
+</head>
+<body>
+
+
+
+<main id="mainContent">
+</main>
+    <template id="loginTemplate">
+        <h1>Log In</h1>
+        <form onsubmit="log_in(event)">
+            <input type="email" class="input" id="email" placeholder="e-mail address" required>
+            <input type="password" class="input" id="password" placeholder="password" required>
+            <input  type="submit"   id="submit_btn" value="log in" >
+        </form>
+            <a href="#adminRegistration" class="nav-link">Registration</a>
+    </template>
+
+
+    <template id="adminSignUpTemplate">
+        <h1>Registration</h1>
+        <h2>Please enter the admin's password inorder to enter the site</h2>
+        <form onsubmit="checkAdminPassword(event)">
+            <input type="password" class="input" id="adminPassword" placeholder="password" required>
+            <input type="submit"  id="submit_btn" value="Go to sign up" >
+        </form>
+        <a href="#logIn" class="nav-link">Log In</a>
+    </template>
+
+
+    <template id="signupTemplate">
+        <h1>Registration</h1>
+        <form onsubmit="sign_up(event)">
+            <input type="text" class="input" id="new_User" placeholder="User's name" required>
+            <input type="password" class="input" id="new_password" placeholder="password" required>
+            <input type="email" class="input" id="new_email" placeholder="e-mail address" required>
+            <input type="submit"  id="submit_btn" value="sign up"  >
+        </form>
+            <a href="#logIn" class="nav-link">Log In</a>
+    </template>
+
+
+    <template id="homeTemplate">
+        <button onclick=getAllCampers()>all campers info</button>
+        <div class="btndiv" id="getAllCampers"></div>
+        <button onclick=getACamperById()>search for camper with ID</button>
+        <div class="btndiv" id="getACamper"></div>
+        <button onclick=getACamperByName()>search for campers with last name</button>
+        <div class="btndiv" id="getACamperByName"></div>
+        <button onclick=addNewCamper()>add a new camper</button>
+        <div class="btndiv" id="addNewCamper"></div>
+        <button onclick=removeACamper()>remove a camper</button>
+        <div class="btndiv" id="removeACamper"></div>
+        <button  onclick=updateCamperData()>update camper's info</button>
+        <div class="btndiv" id="updateCamperData"></div>
+    
+        <template id="templeteAllData">
+            <form >
+                <input type="text" placeholder="First Name" id="fName" required></input>
+                <input type="text" placeholder="Last Name" id="lName" required></input>
+                <label>choose Grade</label>
+                <select name="Grade" placeholder="choose Grade" id="grade" required>
+                    <option>5</option>
+                    <option>6</option>
+                    <option>7</option>
+                    <option>8</option>
+                </select>
+                <input type="tel" placeholder="phone Number" id="pNumber" required></input>
+                <input type="text" placeholder="ID" id="idNew" required></input> 
+                <input type="submit" id="submitButtonAll" value="search" >
+            </form>
+        </template>
+
+        <template id="templeteIdData">
+            <div>
+                <form id="form1">
+                    <input type="text" placeholder="ID" id="idToSearch" required></input>
+                    <input type="submit" id="submitButtonOne" value="search" >
+                </form>
+            </div>
+        </template>
+        
+        <template id="templeteNameData">
+            <div>
+                <form id="formGetByName">
+                    <input type="text" placeholder="Last Name" id="nameToSearch" required></input>
+                    <input type="submit" id="submitButtonName" value="search">
+                </form>
+            </div>
+        </template>
+        <a onclick=deleteHistory() href="#logIn">Sign Out</a>
+    </template>
+
+    <template id="loaderIconTemplate"><div class="loader"></div></template>
+
+</body>
+    <script src="scripts/camper.js"></script>
+    <script src="scripts/DB.js"></script>
+    <script src="scripts/Server.js"></script>
+    <script src="scripts/serverResponse.js"></script>
+    <script src="scripts/Network.js"></script>
+    <script src="scripts/FXMLHttpRequest.js"></script>
+    <script src="scripts/Client.js"></script>
+    <script src="scripts/User.js"></script>
+    <script src="scripts/spa.js"></script>
+</html>
